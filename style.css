@@ -1,0 +1,26 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #fff; }
+.page { display: block; position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+
+
+.s { position: absolute; overflow: hidden; container-type: size;
+  left: calc(var(--l) * 100% / 960);  width: calc(var(--w) * 100% / 960);
+  top: calc(var(--t, 0) * 100% / 540); height: calc(var(--h, 540) * 100% / 540); }
+.fx { transform: scaleX(-1); }
+.fy { transform: scaleY(-1); }
+.fx.fy { transform: scale(-1, -1); }
+
+
+.in { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.cw .in, .ccw .in { width: 100cqh; height: 100cqw; left: 50%; top: 50%; }
+.cw .in  { transform: translate(-50%, -50%) rotate(90deg); }
+.ccw .in { transform: translate(-50%, -50%) rotate(-90deg); }
+
+
+.in img { position: absolute; max-width: none; display: block;
+  width: calc(100% / var(--cw, 1));  height: calc(100% / var(--ch, 1));
+  left: calc(var(--cx, 0) / var(--cw, 1) * -100%);  top: calc(var(--cy, 0) / var(--ch, 1) * -100%); }
+
+
+.link { position: absolute; inset: 0; z-index: 1; }
+.zone { position: absolute; top: 0; height: 100%; width: 12.5%; z-index: 2; }
